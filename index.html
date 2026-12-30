@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101622" />
+  <title>Neon Outlaw — City of Sparks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="3D arena shooter game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Outlaw home"><span class="brand-icon">✦</span><span>NEON <b>OUTLAW</b><small>THE CITY IS YOURS</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>SECTOR 07 — MIDTOWN</span><i></i><span id="waveLabel">WAVE 01</span></div>
+      <button class="icon-button" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    </header>
+
+    <section class="hud-left">
+      <div class="player-card"><div class="avatar">✦</div><div class="player-info"><div class="eyebrow">WANTED: ALIVE</div><strong>THE ROOKIE</strong><div class="level-line"><span id="levelText">LVL 01</span><div class="xp-track"><i id="xpBar"></i></div></div></div><div class="level-number" id="levelNumber">01</div></div>
+      <div class="status-row"><div class="status-box health"><span class="status-icon">♥</span><div><small>VITALS</small><b id="healthText">100</b></div><div class="bar"><i id="healthBar"></i></div></div><div class="status-box shield"><span class="status-icon">⬡</span><div><small>SHIELD</small><b id="shieldText">50</b></div><div class="bar"><i id="shieldBar"></i></div></div></div>
+      <div class="mission-card"><div class="mission-top"><span class="mission-mark">◎</span><span class="eyebrow">ACTIVE CONTRACT</span><span class="contract-tag">LIVE</span></div><strong id="missionTitle">CLEAR THE BLOCK</strong><p id="missionDesc">Take down 5 hostiles to draw out the big one.</p><div class="mission-progress"><div class="progress-track"><i id="missionBar"></i></div><span id="missionCount">0 / 5</span></div><div class="reward-line"><span>CONTRACT REWARD</span><b>✦ 250</b></div></div>
+    </section>
+
+    <section class="hud-right"><div class="cash-card"><span class="coin">✦</span><div><small>STREET CRED</small><b id="cashText">1,250</b></div><button id="shopBtn" class="shop-open">＋</button></div><div class="boss-card" id="bossCard"><div class="boss-title"><span>⚠</span><div><small>THREAT DETECTED</small><b id="bossName">THE BIG ONE</b></div><span class="boss-skull">☠</span></div><div class="boss-bar"><i id="bossBar"></i></div></div><div class="minimap"><div class="map-label">BLOCK MAP <span>● LIVE</span></div><div class="map-grid"><i class="map-player"></i><i class="map-dot d1"></i><i class="map-dot d2"></i><i class="map-dot d3"></i><i class="map-dot d4"></i><i class="map-home"></i></div></div></section>
+
+    <div class="weapon-card"><div class="weapon-icon">⌁</div><div class="weapon-info"><small>PRIMARY // <span id="weaponLevel">MK I</span></small><b id="weaponName">STREET SWEEPER</b><div class="ammo-row"><span id="ammoText">∞</span><span class="ammo-dots"><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="weapon-key">LMB <small>FIRE</small></div></div>
+    <div class="power-card"><div class="power-copy"><small>HERO ABILITY</small><b>PHASE BLAST</b></div><button id="powerBtn" class="power-button"><span>✦</span><kbd>Q</kbd></button><div class="power-cooldown"><i id="powerBar"></i></div></div>
+
+    <div class="toast" id="toast"></div>
+    <div class="controls-hint"><span>W A S D</span> MOVE <i></i> MOUSE AIM <i></i> CLICK FIRE <i></i> <span>Q</span> SPECIAL</div>
+    <div class="touch-controls" id="touchControls"><div class="dpad"><button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div></div><button id="touchPower" class="touch-power">✦<small>BLAST</small></button><button id="touchFire" class="touch-fire">FIRE<small>●</small></button></div>
+
+    <div class="modal-backdrop" id="shopModal"><section class="modal shop-modal"><button class="close-modal" data-close>×</button><div class="modal-kicker">THE SAFEHOUSE // YOUR TURF</div><h1>Make this city <em>yours.</em></h1><p class="modal-lead">Spend your street cred. Every upgrade sticks with you.</p><div class="shop-grid"><article class="shop-item"><div class="item-art gun-art">⌁</div><div class="item-copy"><span class="item-tag">WEAPON · UPGRADE</span><h2>Hotter hardware</h2><p>More damage, faster fire rate. Your enemies will notice.</p><button class="buy-button" data-buy="weapon"><span>UPGRADE GUN</span><b>✦ <i id="weaponPrice">350</i></b></button></div></article><article class="shop-item"><div class="item-art home-art">⌂</div><div class="item-copy"><span class="item-tag">PROPERTY · SAFEHOUSE</span><h2>Your own place</h2><p>A real home base. Restores your health after every wave.</p><button class="buy-button" data-buy="house"><span id="houseButtonText">BUY SAFEHOUSE</span><b>✦ <i id="housePrice">600</i></b></button></div></article><article class="shop-item"><div class="item-art pet-art">🐕</div><div class="item-copy"><span class="item-tag">COMPANION · GOOD DOG</span><h2>Get a sidekick</h2><p>Brings the bite. Your loyal pup chases down nearby hostiles.</p><button class="buy-button" data-buy="pet"><span id="petButtonText">ADOPT BUDDY</span><b>✦ <i id="petPrice">400</i></b></button></div></article></div><div class="shop-footer"><span>✦ EARN CRED BY CLEARING HOSTILES</span><span class="shop-balance">YOUR CRED <b id="shopCash">1,250</b></span></div></section></div>
+
+    <div class="modal-backdrop" id="pauseModal"><section class="modal pause-modal"><button class="close-modal" data-close>×</button><div class="modal-kicker">TAKE A BREATHER</div><h1>City's not <em>going anywhere.</em></h1><p class="modal-lead">Your block will be right here when you’re ready.</p><button class="primary-button" id="resumeBtn">BACK TO THE ACTION <span>→</span></button><button class="secondary-button" id="restartBtn">START A FRESH RUN</button></section></div>
+    <div class="start-overlay" id="startOverlay"><div class="start-content"><div class="start-mark">✦</div><div class="modal-kicker">WELCOME TO THE BAD SIDE</div><h1>NEON<br><em>OUTLAW</em></h1><p>One rookie. One messy city.<br>Make your own rules.</p><button class="primary-button" id="startBtn">DROP INTO MIDTOWN <span>→</span></button><div class="start-tip">WASD TO MOVE · MOUSE TO AIM · CLICK TO SHOOT</div></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
